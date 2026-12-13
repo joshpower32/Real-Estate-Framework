@@ -102,9 +102,9 @@ let sortMode = "featured";
 function renderFilters() {
   const types = ["All", ...new Set(LISTINGS.map((l) => l.type))];
   const el = $("typeFilters");
-  el.innerHTML = types.map((t) => `<button class="filter-chip ${t === activeType ? "active" : ""}" data-type="${t}">${esc(t)}</button>`).join("");
+  el.innerHTML = types.map((t) => `<button type="button" class="filter-chip ${t === activeType ? "active" : ""}" aria-pressed="${t === activeType}" data-type="${t}">${esc(t)}</button>`).join("");
   el.querySelectorAll(".filter-chip").forEach((b) =>
-    b.addEventListener("click", () => { activeType = b.dataset.type; renderFilters(); renderGrid(); }));
+    b.addEventListener("click", () => { activeType = b.dataset.type; renderFilters(); document.querySelector("#typeFilters .filter-chip.active")?.focus(); renderGrid(); }));
 }
 function sortListings(list) {
   const s = [...list];
@@ -119,11 +119,11 @@ function renderGrid() {
   grid.innerHTML = list.map((l, i) => {
     const badge = l.badge ? `<span class="l-badge ${l.badgeSold ? "sold" : l.badgeAlt ? "alt" : ""}">${esc(l.badge)}</span>` : "";
     return `
-    <article class="listing-card" data-id="${l.id}" tabindex="0" role="button" aria-label="View ${esc(l.address)}">
+    <article class="listing-card" data-id="${l.id}">
       <div class="listing-media" data-id="${l.id}">${listMedia(l, i + 1)}${badge}</div>
       <div class="listing-body">
         <span class="l-price">${money(l.price)}</span>
-        <span class="l-address">${esc(l.address)}</span>
+        <h3 class="l-address"><button type="button" class="card-btn">${esc(l.address)}</button></h3>
         <span class="l-area">${esc(l.area)}</span>
         <div class="l-specs">
           <span>&#128716; ${l.beds} bed</span><span>&#128703; ${l.baths} bath</span><span>&#128208; ${sqftFmt(l.sqft)}</span>
@@ -133,7 +133,6 @@ function renderGrid() {
   }).join("");
   grid.querySelectorAll(".listing-card").forEach((card) => {
     card.addEventListener("click", () => openProperty(card.dataset.id));
-    card.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openProperty(card.dataset.id); } });
   });
 }
 $("sortSelect").addEventListener("change", (e) => { sortMode = e.target.value; renderGrid(); });
@@ -216,6 +215,7 @@ async function submitLead(form, { noteEl, label, success }) {
   fd.append("from_name", CONFIG.businessName);
   btn.disabled = true; const orig = btn.textContent; btn.textContent = "Sending…";
   try {
+    if (window.PSFormConsent) PSFormConsent.stamp(fd); // timestamped privacy/marketing consent
     const res = await fetch("https://api.web3forms.com/submit", { method: "POST", headers: { Accept: "application/json" }, body: fd });
     const data = await res.json();
     if (res.ok && data.success) {

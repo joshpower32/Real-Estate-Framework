@@ -1,0 +1,86 @@
+{
+  "_about": "Settings for the PowerStudio compliance kit. After editing: python3 <path>/_compliance-kit/build.py .",
+  "demo": false,
+  "last_updated": "December 13, 2026",
+  "home": "index.html",
+  "business": {
+    "name": "Maple & Main Realty",
+    "address": [
+      "Sarah Coleman, Realtor®",
+      "Hamilton, ON"
+    ],
+    "city": "Hamilton",
+    "province": "Ontario",
+    "phone": "(905) 555-0144",
+    "email": "sarah@mapleandmain.example"
+  },
+  "hosting": {
+    "name": "Netlify",
+    "policy": "https://www.netlify.com/privacy/"
+  },
+  "third_parties": [
+    {
+      "name": "Netlify",
+      "purpose": "Hosts this website and receives standard technical data (such as IP address) to deliver it securely.",
+      "policy": "https://www.netlify.com/privacy/"
+    },
+    {
+      "name": "Web3Forms",
+      "purpose": "Delivers messages from our website forms to our email inbox.",
+      "policy": "https://web3forms.com/dpa"
+    },
+    {
+      "name": "Pexels",
+      "purpose": "Serves some of the photos on this website from its image servers.",
+      "policy": "https://www.pexels.com/privacy-policy/"
+    }
+  ],
+  "forms": [
+    {
+      "name": "Home evaluation form",
+      "fields": "your name, email, phone, property address and details about the home",
+      "marketing": true
+    },
+    {
+      "name": "Contact form",
+      "fields": "your name, email, phone and message",
+      "marketing": true
+    }
+  ],
+  "embeds": [],
+  "booking": {
+    "enabled": false
+  },
+  "refunds": {
+    "enabled": false
+  },
+  "motion_toggle": false,
+  "theme": {
+    "bg": "#f8f6f2",
+    "surface": "#ffffff",
+    "ink": "#1f2433",
+    "muted": "#676d7b",
+    "line": "#e6e0d5",
+    "brand": "#b8904a",
+    "on_brand": "#111111",
+    "link": "#846836",
+    "focus": "#1f2433",
+    "font_head": "\"Libre Baskerville\", Georgia, serif",
+    "font_body": "\"Figtree\", system-ui, sans-serif",
+    "form_accent": "#b8904a",
+    "form_error": "#b3261e",
+    "fonts_css": "fonts.css"
+  },
+  "upgrade": {
+    "forms": {
+      "valuationForm": {
+        "purpose": "prepare my home evaluation and contact me about it",
+        "marketing": true
+      },
+      "contactForm": {
+        "purpose": "reply to my message",
+        "marketing": true
+      }
+    }
+  }
+}

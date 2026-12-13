@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-CA">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,12 +8,12 @@
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="preconnect" href="https://images.pexels.com">
     <link rel="preload" as="image" href="https://images.pexels.com/photos/8082328/pexels-photo-8082328.jpeg?auto=compress&cs=tinysrgb&w=1600">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=Figtree:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="fonts.css">
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="consent.css">
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
     <!-- ===== Header / Nav ===== -->
     <header class="site-header" id="top">
         <div class="wrap nav">
@@ -32,6 +32,8 @@
             <a class="btn btn-primary btn-sm header-cta" href="#contact">Book a call</a>
         </div>
     </header>
+
+    <main id="main" tabindex="-1">
 
     <!-- ===== Hero ===== -->
     <section class="hero" id="hero">
@@ -61,7 +63,7 @@
                 <p>A selection of homes currently on the market. Click any property for details.</p>
             </div>
             <div class="inventory-controls">
-                <div class="filters" id="typeFilters" role="tablist" aria-label="Filter by property type"></div>
+                <div class="filters" id="typeFilters" role="group" aria-label="Filter by property type"></div>
                 <div class="sort-wrap">
                     <label for="sortSelect">Sort</label>
                     <select id="sortSelect">
@@ -86,10 +88,10 @@
                 <a class="btn btn-primary" href="#contact">Talk to Sarah</a>
             </div>
             <div class="calc">
-                <div class="calc-row"><label>Home price</label><div class="calc-input">$<input type="number" id="cPrice" value="749900" min="0" step="5000"></div></div>
-                <div class="calc-row"><label>Down payment</label><div class="calc-input">$<input type="number" id="cDown" value="150000" min="0" step="5000"></div></div>
-                <div class="calc-row"><label>Amortization <span id="cTermLabel">25 years</span></label><input type="range" id="cTerm" min="5" max="30" step="5" value="25"></div>
-                <div class="calc-row"><label>Interest rate <span id="cRateLabel">5.4%</span></label><input type="range" id="cRate" min="0" max="12" step="0.1" value="5.4"></div>
+                <div class="calc-row"><label for="cPrice">Home price</label><div class="calc-input">$<input type="number" id="cPrice" value="749900" min="0" step="5000"></div></div>
+                <div class="calc-row"><label for="cDown">Down payment</label><div class="calc-input">$<input type="number" id="cDown" value="150000" min="0" step="5000"></div></div>
+                <div class="calc-row"><label for="cTerm">Amortization <span id="cTermLabel">25 years</span></label><input type="range" id="cTerm" min="5" max="30" step="5" value="25"></div>
+                <div class="calc-row"><label for="cRate">Interest rate <span id="cRateLabel">5.4%</span></label><input type="range" id="cRate" min="0" max="12" step="0.1" value="5.4"></div>
                 <div class="calc-result">
                     <span>Estimated monthly</span>
                     <strong id="cMonthly">$0</strong>
@@ -127,7 +129,7 @@
                     <li>No pressure, no obligation</li>
                 </ul>
             </div>
-            <form class="valuation-form" id="valuationForm">
+            <form class="valuation-form" id="valuationForm" data-consent-purpose="prepare my home evaluation and contact me about it" data-consent-marketing>
                 <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none !important" aria-hidden="true">
                 <h3>Free home evaluation</h3>
                 <div class="field"><label>Property address<input name="address" required placeholder="123 Maple Ave, Hamilton"></label></div>
@@ -170,7 +172,7 @@
                     <li><b>Hours</b>Available 7 days a week</li>
                 </ul>
             </div>
-            <form class="contact-form" id="contactForm">
+            <form class="contact-form" id="contactForm" data-consent-purpose="reply to my message" data-consent-marketing>
                 <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none !important" aria-hidden="true">
                 <div class="field-row">
                     <div class="field"><label>Name<input name="name" required></label></div>
@@ -185,6 +187,8 @@
         </div>
     </section>
 
+    </main>
+
     <!-- ===== Footer ===== -->
     <footer class="site-footer">
         <div class="wrap footer-grid">
@@ -192,33 +196,30 @@
                 <a href="#top" class="brand brand--footer"><span class="brand-name">Sarah Coleman</span><span class="brand-sub">Realtor&reg; · Maple &amp; Main</span></a>
                 <p class="muted">Helping you buy &amp; sell<br>across Hamilton, Ontario.</p>
             </div>
-            <div><h4>Explore</h4><p class="muted"><a href="#listings">Listings</a><br><a href="#calculator">Mortgage calculator</a><br><a href="#sell">Free home evaluation</a></p></div>
-            <div><h4>Contact</h4><p class="muted"><a href="tel:+19055550144">(905) 555-0144</a><br><a href="mailto:sarah@mapleandmain.example">sarah@mapleandmain.example</a></p></div>
+            <div><h3 class="ps-h4">Explore</h3><p class="muted"><a href="#listings">Listings</a><br><a href="#calculator">Mortgage calculator</a><br><a href="#sell">Free home evaluation</a></p></div>
+            <div><h3 class="ps-h4">Contact</h3><p class="muted"><a href="tel:+19055550144">(905) 555-0144</a><br><a href="mailto:sarah@mapleandmain.example">sarah@mapleandmain.example</a></p></div>
         </div>
         <div class="wrap footer-bottom">
-            <small>&copy; <span id="year"></span> Sarah Coleman, Maple &amp; Main Realty — Website by <a href="https://joshpower32.github.io/Power-Studio-Storefront/" target="_blank" rel="noopener">PowerStudio</a>. Not affiliated with any real brokerage. Placeholder photography via <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a>.</small>
+            <small>&copy; <span id="year"></span> Sarah Coleman, Maple &amp; Main Realty — Website by <a href="https://joshpower32.github.io/Power-Studio-Storefront/" target="_blank" rel="noopener">PowerStudio</a>. Not affiliated with any real brokerage. Placeholder photography via <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a>. Forms via <a href="https://web3forms.com" target="_blank" rel="noopener">Web3Forms</a>.</small>
         </div>
+        <nav class="ps-legal" aria-label="Legal"><div class="wrap"><ul><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><a href="cookies.html">Cookies</a></li><li><a href="accessibility.html">Accessibility</a></li><li><button type="button" data-cc-open>Cookie settings</button></li></ul></div></nav>
     </footer>
 
     <!-- ===== Property detail modal ===== -->
-    <div class="modal" id="propModal" aria-hidden="true">
+    <div class="modal" id="propModal" aria-hidden="true" data-ps-dialog>
         <div class="modal-card">
             <button class="icon-btn modal-close" id="propClose" aria-label="Close">&times;</button>
             <div id="propModalBody"></div>
         </div>
     </div>
 
-    <!-- ===== Footer ===== -->
-    <footer class="footer">
-        <div class="wrap">
-            <p>&copy; 2026 Sarah Coleman Realty. All rights reserved.</p>
-            <p class="footer-credits">Website by <strong>PowerStudio</strong> • Photos via <a href="https://pexels.com" target="_blank" rel="noopener">Pexels</a> • Forms via <a href="https://web3forms.com" target="_blank" rel="noopener">Web3Forms</a></p>
-        </div>
-    </footer>
-
     <!-- ===== Toast ===== -->
     <div class="toast" id="toast" hidden></div>
 
     <script src="app.js"></script>
+    <script src="consent-config.js"></script>
+    <script src="consent.js"></script>
+    <script src="form-consent.js"></script>
+    <script src="dialog-a11y.js"></script>
 </body>
 </html>
